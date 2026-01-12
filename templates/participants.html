@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>参加者 ID {{pid}}</h2>
+
+<div id="status"></div>
+
+<form method="post" action="/submit/{{pid}}">
+{% for i in range(1,6) %}
+<button name="value" value="{{i}}">{{i}}</button>
+{% endfor %}
+</form>
+
+<h3>入力履歴</h3>
+<ul id="history"></ul>
+
+<script>
+function update(){
+  fetch("/status").then(r=>r.json()).then(d=>{
+    document.getElementById("status").innerText =
+      "結果: " + d.result + " / 試行回数: " + d.trial;
+
+    let h = document.getElementById("history");
+    h.innerHTML="";
+    d.history["{{pid}}"].forEach(v=>{
+      let li=document.createElement("li");
+      li.innerText=v;
+      h.appendChild(li);
+    });
+  })
+}
+setInterval(update,4000);
+update();
+</script>
+</body>
+</html>

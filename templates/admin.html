@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>管理者ページ</h2>
+
+<div id="info"></div>
+
+<h3>参加者入力状況</h3>
+<ul id="status"></ul>
+
+<button onclick="post('/start')">実験開始</button>
+<button onclick="post('/check')">比較</button>
+<button onclick="post('/next')">次の実験</button>
+
+<script>
+function post(url){
+  fetch(url,{method:"POST"});
+}
+
+function update(){
+  fetch("/status").then(r=>r.json()).then(d=>{
+    document.getElementById("info").innerText =
+      "結果: " + d.result + " / 試行回数: " + d.trial;
+
+    let ul=document.getElementById("status");
+    ul.innerHTML="";
+    for(let i=1;i<=5;i++){
+      let li=document.createElement("li");
+      li.innerText="ID "+i+" : "+(d.participants[i]? "✔ 入力済":"未入力");
+      ul.appendChild(li);
+    }
+  })
+}
+setInterval(update,4000);
+update();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>IDを選択してください</h2>
+{% for i in range(1,6) %}
+<a href="/participant/{{i}}"><button>ID {{i}}</button></a><br>
+{% endfor %}
+<a href="/admin"><button>管理者 (ID 6)</button></a>
+</body>
+</html>
